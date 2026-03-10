@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ポケモンガチャ</title>
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:sans-serif;
+}
+
+.container{
+  background:#f5f5f5;
+  padding:30px;
+  border-radius:10px;
+}
+
+#ball{
+  cursor:pointer;
+}
+
+#pokemon{
+  display:none;
+  margin-top:20px;
+}
+
+#get{
+  display:none;
+  font-size:30px;
+  color:red;
+  margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>モンスターボールをタッチ！</h2>
+
+<img src="monsterball.jpg" id="ball" width="200">
+
+<br>
+
+<img id="pokemon" width="200">
+
+<div id="get">ゲット！</div>
+
+<audio id="sound">
+  <source src="sound.aac" type="audio/aac">
+</audio>
+
+</div>
+
+<script>
+
+const ball = document.getElementById("ball");
+const pokemon = document.getElementById("pokemon");
+const getText = document.getElementById("get");
+const sound = document.getElementById("sound");
+
+const pokemonList = [
+ "pikachu.png",
+ "kodaku.png",
+ "kapu.png",
+ "kabigon.png",
+ "genga.png",
+ "hitomoshi.jpg"
+];
+
+ball.addEventListener("click", function(){
+
+  pokemon.style.display = "none";
+  getText.style.display = "none";
+
+  sound.play();
+
+  const random = Math.floor(Math.random() * pokemonList.length);
+
+  setTimeout(function(){
+
+    pokemon.src = pokemonList[random];
+    pokemon.style.display = "block";
+    getText.style.display = "block";
+
+  }, 500);
+
+});
+
+</script>
+
+</body>
+</html>
